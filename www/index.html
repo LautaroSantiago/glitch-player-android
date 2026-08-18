@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLITCH PLAYER // WEB</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+
+<header>
+  <h1 class="glitch-title" data-text="GLITCH PLAYER // WEB">GLITCH PLAYER // WEB</h1>
+  <div class="subtitle">local + YouTube en una sola cola, sin instalar nada</div>
+</header>
+
+<div class="bar">
+  <input type="password" id="apiKeyInput" placeholder="API Key de YouTube Data API v3">
+  <button id="saveKeyBtn">Guardar Key</button>
+  <small class="hint">necesaria solo para cargar playlists; se guarda en este navegador</small>
+</div>
+
+<div class="bar">
+  <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=... o playlist?list=...">
+  <button id="loadBtn">Cargar</button>
+</div>
+
+<div class="bar">
+  <button id="filesBtn" class="accent">+ Archivos locales</button>
+  <button id="folderBtn" class="accent">+ Carpeta</button>
+  <small class="hint">MP3, AAC, OGG, FLAC, WAV, AIFF</small>
+</div>
+
+<div class="bar">
+  <input type="text" id="listName" placeholder="Nombre de la lista">
+  <button id="exportBtn" class="accent">Exportar lista</button>
+  <button id="importBtn" class="accent">Importar lista</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+</div>
+
+<main>
+  <section class="player-panel">
+    <div class="cover"><img id="coverImg" src="" alt="" hidden></div>
+    <div class="track-title" id="trackTitle">Sin tema cargado</div>
+    <div class="track-channel" id="trackChannel"></div>
+    <div class="controls">
+      <button id="prevBtn" title="Anterior">⏮</button>
+      <button id="playBtn" title="Reproducir / Pausar">▶</button>
+      <button id="nextBtn" title="Siguiente">⏭</button>
+      <button id="loopBtn" title="Repetir lista">⟲</button>
+      <button id="loop1Btn" title="Repetir un tema">⟲1</button>
+      <button id="shuffleBtn" title="Aleatorio (solo esta sesión)">🔀</button>
+    </div>
+    <div id="ytplayer-wrap"><div id="ytplayer"></div></div>
+  </section>
+
+  <section class="queue-panel">
+    <div class="queue-header">
+      <span id="queueCount">0 temas en cola</span>
+      <span id="loadStatus"></span>
+    </div>
+    <ul id="queue"></ul>
+  </section>
+</main>
+
+<footer>GLITCH PLAYER // WEB — YouTube vía IFrame API, locales vía File API. Nada se sube a ningún servidor.</footer>
+
+<button id="history-toggle" title="Historial y estadísticas">📋</button>
+<div id="history-panel">
+  <h3>Historial &amp; Stats</h3>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="n" id="statPlays">0</div><div class="l">plays totales</div></div>
+    <div class="stat-box"><div class="n" id="statMinutes">0</div><div class="l">minutos totales</div></div>
+    <div class="stat-box"><div class="n" id="statTopTrack">-</div><div class="l">tema top</div></div>
+    <div class="stat-box"><div class="n" id="statTopArtist">-</div><div class="l">autor top</div></div>
+    <div class="stat-box" style="grid-column:1/3;"><div class="n" id="statAvg">0</div><div class="l">promedio min/tema</div></div>
+  </div>
+  <button id="copyLinksBtn" class="accent" style="width:100%; margin-bottom:10px;">Copiar links de YouTube del historial</button>
+  <ul id="history-list"></ul>
+</div>
+
+<!-- API oficial de YouTube: define window.onYouTubeIframeAPIReady, registrado en player.js -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<!-- lectura de tags ID3/MP4: empaquetada local, no por CDN, para que funcione sin conexión -->
+<script src="js/vendor/jsmediatags.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

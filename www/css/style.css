@@ -1,0 +1,236 @@
+/* =========================================================
+   YT PLAYLIST // GLITCH — estilos
+   Paleta: verde (acento principal) + lila polvoriento / amatista /
+   ciruela (acentos secundarios), sobre fondo casi negro.
+   ========================================================= */
+
+:root{
+  --green:#39ff14;
+  --green-dim:#1c8a0a;
+  --lila:#9C8AA4;
+  --amatista:#9966CC;
+  --ciruela:#8E4585;
+  --bg:#0a0a0c;
+  --bg2:#111114;
+  --panel:#161619;
+  --border:#2a2a30;
+  --text:#d8ffd8;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Courier New', monospace;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Overlay de scanlines + parpadeo tipo CRT. Va en un div aparte para no
+   pelear con el z-index del resto de la UI. */
+.scanlines{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,255,20,0.03) 3px,
+    rgba(0,0,0,0) 4px
+  );
+  mix-blend-mode:overlay;
+}
+.scanlines::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.15) 50%);
+  background-size:100% 4px;
+  animation:flicker 6s infinite;
+}
+@keyframes flicker{
+  0%,100%{ opacity:1; }
+  50%{ opacity:0.85; }
+}
+
+header{
+  padding:18px 20px 6px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+
+/* Título con glitch de doble capa: cada pseudo-elemento repite el texto
+   recortado a la mitad y desfasado en el tiempo, simulando el corrimiento
+   de canal típico de una señal degradada. */
+.glitch-title{
+  position:relative;
+  font-size:1.7rem;
+  letter-spacing:3px;
+  color:var(--green);
+  text-shadow:0 0 6px var(--green);
+  margin:0 0 4px;
+}
+.glitch-title::before,
+.glitch-title::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0; top:0; width:100%;
+  overflow:hidden;
+  background:var(--bg);
+}
+.glitch-title::before{
+  color:var(--amatista);
+  animation:glitchA 3.2s infinite linear alternate-reverse;
+  clip-path:inset(0 0 60% 0);
+}
+.glitch-title::after{
+  color:var(--ciruela);
+  animation:glitchB 2.4s infinite linear alternate-reverse;
+  clip-path:inset(60% 0 0 0);
+}
+@keyframes glitchA{
+  0%{ transform:translate(0,0); } 20%{ transform:translate(-2px,1px); }
+  40%{ transform:translate(2px,-1px); } 60%{ transform:translate(-1px,0); }
+  80%{ transform:translate(1px,1px); } 100%{ transform:translate(0,0); }
+}
+@keyframes glitchB{
+  0%{ transform:translate(0,0); } 25%{ transform:translate(2px,0); }
+  50%{ transform:translate(-2px,1px); } 75%{ transform:translate(1px,-1px); }
+  100%{ transform:translate(0,0); }
+}
+.subtitle{ color:var(--lila); font-size:.75rem; letter-spacing:2px; }
+
+.bar{
+  display:flex; gap:8px; flex-wrap:wrap;
+  padding:12px 20px; align-items:center;
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+
+input[type=text], input[type=password]{
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 10px;
+  font-family:inherit;
+  font-size:.85rem;
+  flex:1;
+  min-width:160px;
+}
+input[type=text]:focus, input[type=password]:focus{
+  outline:none;
+  border-color:var(--green);
+  box-shadow:0 0 6px rgba(57,255,20,0.4);
+}
+
+button{
+  background:var(--panel);
+  border:1px solid var(--green-dim);
+  color:var(--green);
+  padding:8px 12px;
+  font-family:inherit;
+  font-size:.8rem;
+  cursor:pointer;
+  position:relative;
+  letter-spacing:1px;
+}
+button:hover{
+  background:var(--green);
+  color:#000;
+  box-shadow:0 0 10px var(--green);
+}
+button:active{ animation:btnGlitch .25s; }
+@keyframes btnGlitch{
+  0%{ transform:translate(0,0); } 30%{ transform:translate(-2px,1px); }
+  60%{ transform:translate(2px,-1px); } 100%{ transform:translate(0,0); }
+}
+button.accent{ border-color:var(--amatista); color:var(--amatista); }
+button.accent:hover{ background:var(--amatista); color:#000; box-shadow:0 0 10px var(--amatista); }
+button.active{
+  background:var(--ciruela); color:#fff; border-color:var(--ciruela);
+  box-shadow:0 0 10px var(--ciruela);
+}
+small.hint{ color:var(--lila); font-size:.7rem; }
+
+main{ display:flex; gap:0; flex-wrap:wrap; }
+
+.player-panel{
+  flex:1 1 340px;
+  padding:20px;
+  border-right:1px solid var(--border);
+  min-width:300px;
+}
+.cover{
+  width:100%; aspect-ratio:1/1; max-width:340px;
+  margin:0 auto 14px;
+  background:#000;
+  border:1px solid var(--border);
+  overflow:hidden;
+  position:relative;
+}
+.cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cover::after{
+  content:"";
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(to bottom, rgba(57,255,20,0.05) 0 2px, transparent 2px 4px);
+  pointer-events:none;
+}
+.track-title{ text-align:center; color:var(--green); font-size:1rem; margin:4px 0 2px; word-break:break-word; }
+.track-channel{ text-align:center; color:var(--lila); font-size:.8rem; margin-bottom:14px; }
+.controls{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.controls button{ min-width:44px; }
+
+/* El player de YouTube tiene que existir y estar "reproducible" en el DOM,
+   pero la UI real es el cover + los controles de arriba. Se saca de
+   pantalla en lugar de display:none porque algunos navegadores frenan
+   la reproducción de iframes ocultos con display:none. */
+#ytplayer-wrap{ position:absolute; left:-9999px; top:-9999px; width:200px; height:200px; }
+
+.queue-panel{ flex:1 1 380px; padding:20px; min-width:300px; }
+.queue-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.queue-header span{ color:var(--lila); font-size:.75rem; }
+
+ul#queue{ list-style:none; padding:0; margin:0; max-height:520px; overflow-y:auto; }
+ul#queue li{
+  display:flex; align-items:center; gap:8px;
+  padding:6px 8px; border:1px solid var(--border); margin-bottom:5px;
+  background:var(--panel);
+  font-size:.8rem;
+}
+ul#queue li.playing{ border-color:var(--green); box-shadow:0 0 6px rgba(57,255,20,0.3); }
+ul#queue li img{ width:38px; height:38px; object-fit:cover; flex-shrink:0; }
+ul#queue li .src-tag{ color:var(--green); font-size:.7rem; width:14px; text-align:center; flex-shrink:0; }
+ul#queue li .info{ flex:1; min-width:0; }
+ul#queue li .info .t{ color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ul#queue li .info .c{ color:var(--lila); font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ul#queue li .qbtns{ display:flex; flex-direction:column; gap:2px; }
+ul#queue li .qbtns button{ padding:0 6px; font-size:.65rem; line-height:1.3; }
+ul#queue li .rm{ color:var(--ciruela); border-color:var(--ciruela); }
+
+#history-toggle{
+  position:fixed; right:16px; bottom:16px; z-index:1000;
+  border-radius:50%; width:50px; height:50px; font-size:1.1rem;
+}
+#history-panel{
+  position:fixed; right:0; top:0; bottom:0; width:320px; max-width:90vw;
+  background:var(--bg2); border-left:1px solid var(--border);
+  transform:translateX(100%); transition:transform .25s ease;
+  z-index:1001; padding:16px; overflow-y:auto;
+}
+#history-panel.open{ transform:translateX(0); }
+#history-panel h3{ color:var(--green); font-size:.95rem; margin-top:0; }
+.stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
+.stat-box{ background:var(--panel); border:1px solid var(--border); padding:6px 8px; }
+.stat-box .n{ color:var(--amatista); font-size:.95rem; }
+.stat-box .l{ color:var(--lila); font-size:.65rem; }
+#history-list{ list-style:none; padding:0; margin:0; }
+#history-list li{ padding:5px 4px; border-bottom:1px solid var(--border); font-size:.72rem; }
+#history-list li .ht{ color:var(--text); }
+#history-list li .hd{ color:var(--lila); font-size:.65rem; }
+
+footer{ padding:10px 20px; text-align:center; color:var(--lila); font-size:.65rem; border-top:1px solid var(--border); }
